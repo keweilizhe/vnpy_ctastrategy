@@ -3,6 +3,7 @@ from copy import copy
 from typing import Any, cast
 from collections.abc import Callable
 
+from vnpy.common_util.spd_logger import splog
 from vnpy.trader.constant import Interval, Direction, Offset
 from vnpy.trader.object import BarData, TickData, OrderData, TradeData
 
@@ -237,6 +238,9 @@ class CtaTemplate(ABC):
         """
         Send a new order.
         """
+        splog.info(
+            "cta send_order start trading: %s, direction: %s, offset: %s, price: %s, volume: %s, stop: %s, lock: %s, net: %s",
+            self.trading, direction, offset, price, volume, stop, lock, net)
         if self.trading:
             vt_orderids: list = self.cta_engine.send_order(
                 self, direction, offset, price, volume, stop, lock, net

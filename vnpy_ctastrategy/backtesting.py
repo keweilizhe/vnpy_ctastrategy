@@ -112,6 +112,9 @@ class BacktestingEngine:
         self.logs.clear()
         self.daily_results.clear()
 
+        load_bar_data.cache_clear()
+        load_tick_data.cache_clear()
+
     def set_parameters(
         self,
         vt_symbol: str,
@@ -239,7 +242,9 @@ class BacktestingEngine:
                     func(data)
                 except Exception:
                     self.output(_("触发异常，回测终止"))
-                    self.output(traceback.format_exc())
+                    trace_str = traceback.format_exc()
+                    self.output(trace_str)
+                    print("backtesting error:", trace_str)
                     return
 
             progress = min(ix / 10, 1)
